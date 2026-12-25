@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#fcfcfb">
+  <meta name="apple-mobile-web-app-title" content="Chroma Daily">
+  <meta name="application-name" content="Chroma Daily">
+  <meta name="description" content="Chroma Daily — a minimalist daily 5-color memory challenge scored with true CIEDE2000 color difference. Free, ad-free, offline-ready.">
+  <title>Chroma Daily</title>
+  <!-- web:head -->
+  <link rel="canonical" href="https://peterkuo.github.io/chroma-daily/">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <strong class="brand-title" id="appTitle">Chroma Daily</strong>
+          <span class="issue-tag" id="issueTag" dir="ltr">#001</span>
+        </div>
+        <small class="release" dir="ltr"><span id="version"></span> · Beta by TaiOne</small>
+      </div>
+      <div class="topbar-right">
+        <div class="mode-switch" role="tablist" aria-label="Game mode">
+          <button class="mode-btn active" id="btnDaily" type="button" role="tab" aria-selected="true">Daily 5</button>
+          <button class="mode-btn" id="btnPractice" type="button" role="tab" aria-selected="false">Practice</button>
+        </div>
+        <button class="icon-btn" id="btnSound" type="button" aria-label="Toggle sound" aria-pressed="true">🔊</button>
+        <select id="language" aria-label="Language"></select>
+        <button class="icon-btn" id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div class="progress-strip" id="progressStrip" aria-label="Round progress"></div>
+
+    <main class="stage game-grid" id="gameStage">
+      <section class="pantone-card" aria-label="Color swatch card">
+        <div class="swatch-viewport" id="swatchViewport">
+          <div class="swatch-pane" id="targetPane">
+            <span class="pane-badge" id="targetBadge">TARGET</span>
+            <span class="pane-hex hidden" id="targetHex" dir="ltr">#0ABAB5</span>
+          </div>
+          <div class="swatch-pane hidden-pane" id="userPane">
+            <span class="pane-badge" id="userBadge">YOUR MIX</span>
+            <span class="pane-hex hidden" id="userHex" dir="ltr">#000000</span>
+          </div>
+          <div class="timer-pill" id="timerPill" aria-live="off">
+            <span class="timer-dot" aria-hidden="true"></span>
+            <span id="timerPillText" dir="ltr">5.0s</span>
+          </div>
+          <div class="countdown-bar-wrap" id="countdownBarWrap" aria-hidden="true">
+            <div class="countdown-bar-fill" id="countdownBarFill"></div>
+          </div>
+        </div>
+
+        <div class="pantone-footer">
+          <div class="pantone-brand-row">
+            <span class="pantone-mark" dir="ltr">CHROMA MUSEUM EDITION</span>
+            <span class="pantone-code" id="pantoneCode" dir="ltr">1837 C</span>
+          </div>
+          <h1 class="color-name" id="colorName">Tiffany Blue</h1>
+          <p class="color-lore" id="colorLore">Iconic 1837 robin-egg blue of luxury jewelry boxes</p>
+        </div>
+      </section>
+
+      <section class="studio-card" aria-label="Mixing console">
+        <div id="panelMemorize" class="phase-panel">
+          <div>
+            <div class="studio-header">
+              <div>
+                <div class="phase-kicker" id="kickerMem">PHASE 01 · 5S MEMORIZE</div>
+                <h2 class="phase-title" id="titleMem">Study &amp; Memorize This Hue</h2>
+              </div>
+            </div>
+            <div class="memorize-box">
+              <div class="big-countdown" id="bigCountdown" dir="ltr">5.0</div>
+              <p class="memorize-hint" id="hintMem">The swatch hides when time runs out. Recreate it purely from memory.</p>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btnSkipMem" type="button">Got It, Mix Now →</button>
+        </div>
+
+        <div id="panelMix" class="phase-panel hidden">
+          <div>
+            <div class="studio-header">
+              <div>
+                <div class="phase-kicker" id="kickerMix">PHASE 02 · BLIND MIX</div>
+                <h2 class="phase-title" id="titleMix">Recreate From Memory</h2>
+              </div>
+            </div>
+
+            <div class="picker-wrap">
+              <div class="sv-pad" id="svPad" tabindex="0" role="group" aria-label="Saturation and brightness pad. Use arrow keys to fine-tune.">
+                <div class="sv-white" aria-hidden="true"></div>
+                <div class="sv-black" aria-hidden="true"></div>
+                <div class="sv-cursor" id="svCursor" aria-hidden="true"></div>
+              </div>
+
+              <div class="hue-bar" id="hueBar" tabindex="0" role="slider" aria-label="Hue" aria-valuemin="0" aria-valuemax="360" aria-valuenow="200">
+                <div class="hue-thumb" id="hueThumb" aria-hidden="true"></div>
+              </div>
+
+              <div class="hsb-readout" dir="ltr">
+                <div class="hsb-cell"><span>H</span><span id="valH">200°</span></div>
+                <div class="hsb-cell"><span>S</span><span id="valS">32%</span></div>
+                <div class="hsb-cell"><span>B</span><span id="valB">68%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="btnLock" type="button">Lock In Color</button>
+        </div>
+
+        <div id="panelReveal" class="phase-panel hidden">
+          <div class="reveal-stack">
+            <div>
+              <div class="phase-kicker" id="kickerRev">PHASE 03 · CIELAB ΔE ANALYSIS</div>
+              <h2 class="phase-title" id="titleRev">Swatch-to-Swatch Verdict</h2>
+            </div>
+
+            <div class="score-hero" dir="ltr">
+              <div class="score-pct" id="revealScore">96.8%</div>
+              <div class="score-de" id="revealDE">ΔE 2.1</div>
+            </div>
+
+            <div class="verdict-box" id="verdictBox">
+              <div class="verdict-rank" id="verdictRank">Human Colorimeter</div>
+              <p class="verdict-comment" id="verdictComment">Uncanny chromatic eye.</p>
+            </div>
+
+            <div class="delta-tips" id="deltaTips"></div>
+          </div>
+
+          <button class="btn btn-primary" id="btnNext" type="button">Next Color (2/5) →</button>
+        </div>
+      </section>
+    </main>
+
+    <section class="summary-card hidden" id="summaryStage" aria-label="Session summary">
+      <div class="summary-head">
+        <div>
+          <div class="phase-kicker" id="sumKicker">DAILY EXHIBITION COMPLETE</div>
+          <h2 class="phase-title sum-title" id="sumTitle">Daily 5-Color Verdict</h2>
+          <div class="sum-rank-line" id="sumRankLine">Senior Art Director · Avg ΔE 3.2</div>
+        </div>
+        <div class="summary-score" id="sumScore" dir="ltr">93.4%</div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+
+      <div class="wordle-preview" id="wordlePreview"></div>
+
+      <div class="summary-actions">
+        <button class="btn btn-primary" id="btnCopyShare" type="button">📋 Copy Wordle Result</button>
+        <button class="btn btn-secondary" id="btnDownloadPoster" type="button">🖼️ Download Poster (PNG)</button>
+        <button class="btn btn-secondary btn-full" id="btnPlayPractice" type="button">🎲 Play 5 New Colors (Practice)</button>
+        <button class="btn btn-ghost btn-full hidden" id="btnReplayDaily" type="button">↺ Replay Today's Daily 5</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <div class="help-section">
+      <h3 data-text="howPlayTitle">How to play</h3>
+      <p data-text="howPlayStep1"></p>
+      <p data-text="howPlayStep2"></p>
+      <p data-text="howPlayStep3"></p>
+      <p data-text="howPlayPrefs"></p>
+    </div>
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="chroma-daily.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <a class="more-apps" id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">View other apps by TaiOne ↗</a>
+      <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+    </footer>
+  </dialog>
+</body>
+</html>
