@@ -35,7 +35,14 @@ const messages = {
     "howPlayStep1": "1. **Memorize (5 seconds).** Study the target swatch before it hides, or tap **Got It, Mix Now** to jump right in.",
     "howPlayStep2": "2. **Blind mix.** Drag across the **2D saturation/brightness pad** and **hue spectrum bar** (or use arrow keys) to recreate the color from memory.",
     "howPlayStep3": "3. **Score & share.** Every round uses true **CIEDE2000 (ΔE00)** perceptual color difference. After 5 colors, copy your **Wordle-style result** or export a **1080×1350 PNG poster**.",
-    "howPlayPrefs": "Use **Daily 5** for the same global puzzle every day, or **Practice** for unlimited runs. Mute sound anytime in the top bar. **No account, no ads, 100% offline-ready.**"
+    "howPlayPrefs": "Use **Daily 5** for the same global puzzle every day, or **Practice** for unlimited runs. Mute sound anytime in the top bar. **No account, no ads, 100% offline-ready.**",
+    "shareApp": "↗ Share this app",
+    "shareCopied": "Share link copied!",
+    "shareFailed": "Could not copy link. Copy the address bar manually.",
+    "errorTitle": "Something went wrong",
+    "errorDesc": "You can reset saved settings or reload the page to recover.",
+    "errorReset": "Reset settings",
+    "errorReload": "Reload"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -71,7 +78,14 @@ const messages = {
     "howPlayStep1": "1. **5 秒凝視記憶。** 記住目標色票，或直接點「**我記住了，馬上開始**」提早進入盲調。",
     "howPlayStep2": "2. **盲調狙擊。** 拖曳 **2D 飽和度／明度板** 與 **色相光譜條**（也支援方向鍵微調），憑直覺調出最接近的顏色。",
     "howPlayStep3": "3. **真實色差評分與分享。** 採用 **CIEDE2000（ΔE00）** 計算人眼感知色差。完成 5 題後可複製 **Wordle 戰績** 或下載 **1080×1350 色票海報 PNG**。",
-    "howPlayPrefs": "「**每日 5 題**」全球同日同題，完成後自動保留當日戰績；「**練習模式**」可無限重玩。**零登入、零廣告、支援離線單檔。**"
+    "howPlayPrefs": "「**每日 5 題**」全球同日同題，完成後自動保留當日戰績；「**練習模式**」可無限重玩。**零登入、零廣告、支援離線單檔。**",
+    "shareApp": "↗ 分享這個應用程式",
+    "shareCopied": "已複製分享網址！",
+    "shareFailed": "無法自動複製網址，請手動複製網址列。",
+    "errorTitle": "發生未預期的錯誤",
+    "errorDesc": "你可以重設本機設定或重新載入頁面來恢復正常。",
+    "errorReset": "重設設定",
+    "errorReload": "重新載入"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -107,7 +121,14 @@ const messages = {
     "howPlayStep1": "1. **5 秒凝视记忆。** 记住目标色卡，或直接点“**我记住了，马上开始**”提前盲调。",
     "howPlayStep2": "2. **盲调狙击。** 拖动 **2D 饱和度／明度板** 与 **色相光谱条**，凭直觉调出最接近的颜色。",
     "howPlayStep3": "3. **真实色差评分与分享。** 采用 **CIEDE2000（ΔE00）** 计算色差。完成 5 题后可复制 **Wordle 战绩** 或下载 **PNG 海报**。",
-    "howPlayPrefs": "“**每日 5 题**”全球同日同题；“**练习模式**”无限重玩。**零登录、零广告、支持离线。**"
+    "howPlayPrefs": "“**每日 5 题**”全球同日同题；“**练习模式**”无限重玩。**零登录、零广告、支持离线。**",
+    "shareApp": "↗ 分享此应用",
+    "shareCopied": "已复制分享链接！",
+    "shareFailed": "无法自动复制链接，请手动复制地址栏。",
+    "errorTitle": "发生意外错误",
+    "errorDesc": "你可以重置本地设置或重新加载页面以恢复。",
+    "errorReset": "重置设置",
+    "errorReload": "重新加载"
   },
   "ja": {
     "name": "日本語",
@@ -143,7 +164,14 @@ const messages = {
     "howPlayStep1": "1. **5 秒で記憶。** 目標の色を覚えるか、**すぐに始める**をタップします。",
     "howPlayStep2": "2. **ブラインド調色。** **2D パッド**と**色相バー**をドラッグして記憶から再現します。",
     "howPlayStep3": "3. **判定とシェア。** **CIEDE2000 (ΔE00)** で精密採点。5 問後に **Wordle 風結果**や **PNG ポスター**を保存できます。",
-    "howPlayPrefs": "**毎日 5 問**と**練習モード**を切り替え可能。**登録不要・広告なし・オフライン対応。**"
+    "howPlayPrefs": "**毎日 5 問**と**練習モード**を切り替え可能。**登録不要・広告なし・オフライン対応。**",
+    "shareApp": "↗ このアプリを共有",
+    "shareCopied": "共有リンクをコピーしました！",
+    "shareFailed": "コピーできませんでした。アドレスバーから手動でコピーしてください。",
+    "errorTitle": "問題が発生しました",
+    "errorDesc": "保存した設定をリセットするか、ページを再読み込みしてください。",
+    "errorReset": "設定をリセット",
+    "errorReload": "再読み込み"
   },
   "ko": {
     "name": "한국어",
@@ -179,7 +207,14 @@ const messages = {
     "howPlayStep1": "1. **5초 기억.** 목표 색상을 외우거나 **바로 시작**을 누르세요.",
     "howPlayStep2": "2. **블라인드 조색.** **2D 패드**와 **색상 막대**를 드래그해 기억으로 색을 맞추세요.",
     "howPlayStep3": "3. **채점 및 공유.** **CIEDE2000 (ΔE00)**으로 정밀 측정하며 **결과 복사** 및 **PNG 포스터** 저장을 지원합니다.",
-    "howPlayPrefs": "**매일 5문제**와 **연습 모드** 지원. **로그인 없음·광고 없음·오프라인 가능.**"
+    "howPlayPrefs": "**매일 5문제**와 **연습 모드** 지원. **로그인 없음·광고 없음·오프라인 가능.**",
+    "shareApp": "↗ 이 앱 공유하기",
+    "shareCopied": "공유 링크를 복사했습니다!",
+    "shareFailed": "복사할 수 없습니다. 주소창에서 직접 복사해 주세요.",
+    "errorTitle": "오류가 발생했습니다",
+    "errorDesc": "저장된 설정을 초기화하거나 페이지를 새로 고치세요.",
+    "errorReset": "설정 초기화",
+    "errorReload": "새로 고침"
   },
   "es": {
     "name": "Español",
@@ -215,7 +250,14 @@ const messages = {
     "howPlayStep1": "1. **Memoriza (5 s).** Observa el color antes de que se oculte.",
     "howPlayStep2": "2. **Mezcla a ciegas.** Usa el **panel 2D** y la **barra de tono**.",
     "howPlayStep3": "3. **Puntaje y póster.** Calculado con **CIEDE2000 (ΔE00)**.",
-    "howPlayPrefs": "Alterna entre **Diario 5** y **Práctica**. **Sin registro ni anuncios.**"
+    "howPlayPrefs": "Alterna entre **Diario 5** y **Práctica**. **Sin registro ni anuncios.**",
+    "shareApp": "↗ Compartir esta app",
+    "shareCopied": "¡Enlace copiado!",
+    "shareFailed": "No se pudo copiar. Copia la dirección manualmente.",
+    "errorTitle": "Algo salió mal",
+    "errorDesc": "Puedes restablecer los ajustes o recargar la página.",
+    "errorReset": "Restablecer",
+    "errorReload": "Recargar"
   },
   "pt": {
     "name": "Português",
@@ -251,7 +293,14 @@ const messages = {
     "howPlayStep1": "1. **Memorize (5 s).** Observe a cor antes que ela se esconda.",
     "howPlayStep2": "2. **Misture às cegas.** Use o **painel 2D** e a **barra de matiz**.",
     "howPlayStep3": "3. **Pontuação e pôster.** Calculado com **CIEDE2000 (ΔE00)**.",
-    "howPlayPrefs": "Alterne entre **Diário 5** e **Prática**. **Sem login nem anúncios.**"
+    "howPlayPrefs": "Alterne entre **Diário 5** e **Prática**. **Sem login nem anúncios.**",
+    "shareApp": "↗ Compartilhar este app",
+    "shareCopied": "Link copiado!",
+    "shareFailed": "Não foi possível copiar. Copie o endereço manualmente.",
+    "errorTitle": "Algo deu errado",
+    "errorDesc": "Você pode redefinir as configurações ou recarregar a página.",
+    "errorReset": "Redefinir",
+    "errorReload": "Recarregar"
   },
   "fr": {
     "name": "Français",
@@ -287,7 +336,14 @@ const messages = {
     "howPlayStep1": "1. **Mémorisez (5 s).** Observez la couleur avant qu’elle ne disparaisse.",
     "howPlayStep2": "2. **Mélangez à l’aveugle.** Utilisez le **pavé 2D** et la **barre de teinte**.",
     "howPlayStep3": "3. **Score et affiche.** Calculé avec **CIEDE2000 (ΔE00)**.",
-    "howPlayPrefs": "Passez du **Défi 5** à **Entraînement**. **Sans compte ni pub.**"
+    "howPlayPrefs": "Passez du **Défi 5** à **Entraînement**. **Sans compte ni pub.**",
+    "shareApp": "↗ Partager cette app",
+    "shareCopied": "Lien copié !",
+    "shareFailed": "Copie impossible. Copiez l’adresse manuellement.",
+    "errorTitle": "Une erreur est survenue",
+    "errorDesc": "Vous pouvez réinitialiser les réglages ou recharger la page.",
+    "errorReset": "Réinitialiser",
+    "errorReload": "Recharger"
   },
   "de": {
     "name": "Deutsch",
@@ -323,7 +379,14 @@ const messages = {
     "howPlayStep1": "1. **Merken (5 s).** Präge dir den Farbton ein, bevor er verdeckt wird.",
     "howPlayStep2": "2. **Blind mischen.** Nutze das **2D-Feld** und den **Farbtonregler**.",
     "howPlayStep3": "3. **Wertung & Poster.** Berechnet mit **CIEDE2000 (ΔE00)**.",
-    "howPlayPrefs": "Wechsle zwischen **Täglich 5** und **Übung**. **Ohne Konto, werbefrei.**"
+    "howPlayPrefs": "Wechsle zwischen **Täglich 5** und **Übung**. **Ohne Konto, werbefrei.**",
+    "shareApp": "↗ Diese App teilen",
+    "shareCopied": "Link kopiert!",
+    "shareFailed": "Kopieren fehlgeschlagen. Adresse manuell kopieren.",
+    "errorTitle": "Etwas ist schiefgelaufen",
+    "errorDesc": "Du kannst die Einstellungen zurücksetzen oder die Seite neu laden.",
+    "errorReset": "Zurücksetzen",
+    "errorReload": "Neu laden"
   },
   "it": {
     "name": "Italiano",
@@ -359,7 +422,14 @@ const messages = {
     "howPlayStep1": "1. **Memorizza (5 s).** Osserva il colore prima che scompaia.",
     "howPlayStep2": "2. **Miscela alla cieca.** Usa il **pannello 2D** e la **barra tonalità**.",
     "howPlayStep3": "3. **Punteggio e poster.** Calcolato con **CIEDE2000 (ΔE00)**.",
-    "howPlayPrefs": "Passa tra **Quotidiana 5** e **Pratica**. **Senza account né pubblicità.**"
+    "howPlayPrefs": "Passa tra **Quotidiana 5** e **Pratica**. **Senza account né pubblicità.**",
+    "shareApp": "↗ Condividi questa app",
+    "shareCopied": "Link copiato!",
+    "shareFailed": "Impossibile copiare. Copia manualmente l’indirizzo.",
+    "errorTitle": "Qualcosa è andato storto",
+    "errorDesc": "Puoi reimpostare le impostazioni o ricaricare la pagina.",
+    "errorReset": "Reimposta",
+    "errorReload": "Ricarica"
   },
   "ru": {
     "name": "Русский",
@@ -395,7 +465,14 @@ const messages = {
     "howPlayStep1": "1. **Запомните (5 с).** Постарайтесь запомнить цвет до скрытия.",
     "howPlayStep2": "2. **Смешайте вслепую.** Используйте **2D-палитру** и **шкалу оттенка**.",
     "howPlayStep3": "3. **Оценка и постер.** Расчёт по **CIEDE2000 (ΔE00)**.",
-    "howPlayPrefs": "**Ежедневные 5** и **Практика**. **Без регистрации и рекламы.**"
+    "howPlayPrefs": "**Ежедневные 5** и **Практика**. **Без регистрации и рекламы.**",
+    "shareApp": "↗ Поделиться приложением",
+    "shareCopied": "Ссылка скопирована!",
+    "shareFailed": "Не удалось скопировать. Скопируйте адрес вручную.",
+    "errorTitle": "Произошла ошибка",
+    "errorDesc": "Можно сбросить настройки или перезагрузить страницу.",
+    "errorReset": "Сбросить",
+    "errorReload": "Перезагрузить"
   },
   "tr": {
     "name": "Türkçe",
@@ -431,7 +508,14 @@ const messages = {
     "howPlayStep1": "1. **Ezberle (5 sn).** Renk gizlenmeden önce incele.",
     "howPlayStep2": "2. **Ezbere karıştır.** **2D paneli** ve **ton çubuğunu** kullan.",
     "howPlayStep3": "3. **Puan ve poster.** **CIEDE2000 (ΔE00)** ile hesaplanır.",
-    "howPlayPrefs": "**Günlük 5** ve **Pratik** modları. **Giriş yok, reklam yok.**"
+    "howPlayPrefs": "**Günlük 5** ve **Pratik** modları. **Giriş yok, reklam yok.**",
+    "shareApp": "↗ Bu uygulamayı paylaş",
+    "shareCopied": "Paylaşım bağlantısı kopyalandı!",
+    "shareFailed": "Kopyalanamadı. Adresi elle kopyalayın.",
+    "errorTitle": "Bir hata oluştu",
+    "errorDesc": "Ayarları sıfırlayabilir veya sayfayı yeniden yükleyebilirsiniz.",
+    "errorReset": "Ayarları sıfırla",
+    "errorReload": "Yeniden yükle"
   },
   "ar": {
     "name": "العربية",
@@ -467,7 +551,14 @@ const messages = {
     "howPlayStep1": "1. **احفظ اللون (5 ثوانٍ).** تأمّل اللون قبل أن يختفي.",
     "howPlayStep2": "2. **امزج من الذاكرة.** استخدم **اللوحة ثنائية الأبعاد** و**شريط التدرج**.",
     "howPlayStep3": "3. **النتيجة والملصق.** يُحسب الفرق بمعادلة **CIEDE2000 (ΔE00)**.",
-    "howPlayPrefs": "بدّل بين **تحدي 5 اليومي** و**التدريب**. **دون حساب ودون إعلانات.**"
+    "howPlayPrefs": "بدّل بين **تحدي 5 اليومي** و**التدريب**. **دون حساب ودون إعلانات.**",
+    "shareApp": "↗ مشاركة هذا التطبيق",
+    "shareCopied": "تم نسخ رابط المشاركة!",
+    "shareFailed": "تعذّر النسخ. انسخ العنوان يدويًا.",
+    "errorTitle": "حدث خطأ غير متوقع",
+    "errorDesc": "يمكنك إعادة ضبط الإعدادات أو إعادة تحميل الصفحة.",
+    "errorReset": "إعادة ضبط",
+    "errorReload": "إعادة تحميل"
   },
   "hi": {
     "name": "हिन्दी",
@@ -503,7 +594,14 @@ const messages = {
     "howPlayStep1": "1. **याद रखें (5 सेकंड).** रंग छिपने से पहले ध्यान से देखें।",
     "howPlayStep2": "2. **बिना देखे बनाएँ।** **2D पैड** और **ह्यू बार** खींचें।",
     "howPlayStep3": "3. **स्कोर और पोस्टर।** सटीक **CIEDE2000 (ΔE00)** गणना।",
-    "howPlayPrefs": "**दैनिक 5** और **अभ्यास** मोड। **कोई लॉगिन नहीं, कोई विज्ञापन नहीं।**"
+    "howPlayPrefs": "**दैनिक 5** और **अभ्यास** मोड। **कोई लॉगिन नहीं, कोई विज्ञापन नहीं।**",
+    "shareApp": "↗ यह ऐप साझा करें",
+    "shareCopied": "शेयर लिंक कॉपी हो गया!",
+    "shareFailed": "कॉपी नहीं हो सका। पता मैन्युअल रूप से कॉपी करें।",
+    "errorTitle": "कुछ गलत हो गया",
+    "errorDesc": "आप सेटिंग रीसेट कर सकते हैं या पेज को फिर से लोड कर सकते हैं।",
+    "errorReset": "सेटिंग रीसेट करें",
+    "errorReload": "फिर से लोड करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -539,7 +637,14 @@ const messages = {
     "howPlayStep1": "1. **মনে রাখুন (৫ সেকেন্ড)।** রঙ লুকানোর আগে ভালো করে দেখুন।",
     "howPlayStep2": "2. **অনুমানে মেশান।** **2D প্যাড** ও **হিউ বার** ব্যবহার করুন।",
     "howPlayStep3": "3. **স্কোর ও পোস্টার।** **CIEDE2000 (ΔE00)** দিয়ে নির্ভুল হিসাব।",
-    "howPlayPrefs": "**দৈনিক ৫** ও **অনুশীলন** মোড। **লগইন বা বিজ্ঞাপন নেই।**"
+    "howPlayPrefs": "**দৈনিক ৫** ও **অনুশীলন** মোড। **লগইন বা বিজ্ঞাপন নেই।**",
+    "shareApp": "↗ এই অ্যাপটি শেয়ার করুন",
+    "shareCopied": "শেয়ার লিংক কপি হয়েছে!",
+    "shareFailed": "কপি করা যায়নি। ঠিকানাটি হাতে কপি করুন।",
+    "errorTitle": "কিছু ভুল হয়েছে",
+    "errorDesc": "আপনি সেটিংস রিসেট করতে বা পেজ পুনরায় লোড করতে পারেন।",
+    "errorReset": "রিসেট করুন",
+    "errorReload": "পুনরায় লোড"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -575,7 +680,14 @@ const messages = {
     "howPlayStep1": "1. **Hafalkan (5 dtk).** Amati warna sebelum tertutup.",
     "howPlayStep2": "2. **Racik dari ingatan.** Seret **panel 2D** dan **bilah hue**.",
     "howPlayStep3": "3. **Skor & poster.** Menggunakan rumus **CIEDE2000 (ΔE00)**.",
-    "howPlayPrefs": "Pilih **Harian 5** atau **Latihan**. **Tanpa akun, bebas iklan.**"
+    "howPlayPrefs": "Pilih **Harian 5** atau **Latihan**. **Tanpa akun, bebas iklan.**",
+    "shareApp": "↗ Bagikan aplikasi ini",
+    "shareCopied": "Tautan dibagikan tersalin!",
+    "shareFailed": "Gagal menyalin. Salin alamat secara manual.",
+    "errorTitle": "Terjadi kesalahan",
+    "errorDesc": "Anda dapat mengatur ulang setelan atau memuat ulang halaman.",
+    "errorReset": "Atur ulang",
+    "errorReload": "Muat ulang"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -611,7 +723,14 @@ const messages = {
     "howPlayStep1": "1. **Ghi nhớ (5 giây).** Quan sát màu trước khi bị ẩn.",
     "howPlayStep2": "2. **Pha màu theo trí nhớ.** Kéo **bảng 2D** và **thanh sắc độ**.",
     "howPlayStep3": "3. **Chấm điểm & poster.** Tính theo chuẩn **CIEDE2000 (ΔE00)**.",
-    "howPlayPrefs": "Chế độ **Hằng ngày 5** và **Luyện tập**. **Không đăng nhập, không quảng cáo.**"
+    "howPlayPrefs": "Chế độ **Hằng ngày 5** và **Luyện tập**. **Không đăng nhập, không quảng cáo.**",
+    "shareApp": "↗ Chia sẻ ứng dụng này",
+    "shareCopied": "Đã sao chép liên kết chia sẻ!",
+    "shareFailed": "Không thể sao chép. Vui lòng sao chép địa chỉ thủ công.",
+    "errorTitle": "Đã xảy ra lỗi",
+    "errorDesc": "Bạn có thể đặt lại cài đặt hoặc tải lại trang.",
+    "errorReset": "Đặt lại",
+    "errorReload": "Tải lại"
   },
   "th": {
     "name": "ไทย",
@@ -647,7 +766,14 @@ const messages = {
     "howPlayStep1": "1. **จดจำ (5 วินาที).** สังเกตสีก่อนถูกซ่อน",
     "howPlayStep2": "2. **ผสมสีจากความทรงจำ.** ลาก**แผง 2D** และ**แถบเฉดสี**",
     "howPlayStep3": "3. **คะแนนและโปสเตอร์.** คำนวณด้วย **CIEDE2000 (ΔE00)**",
-    "howPlayPrefs": "สลับระหว่าง**รายวัน 5 สี**และ**ฝึกซ้อม** **ไม่ต้องล็อกอิน ไม่มีโฆษณา**"
+    "howPlayPrefs": "สลับระหว่าง**รายวัน 5 สี**และ**ฝึกซ้อม** **ไม่ต้องล็อกอิน ไม่มีโฆษณา**",
+    "shareApp": "↗ แชร์แอปนี้",
+    "shareCopied": "คัดลอกลิงก์แชร์แล้ว!",
+    "shareFailed": "คัดลอกไม่สำเร็จ โปรดคัดลอกที่อยู่ด้วยตนเอง",
+    "errorTitle": "เกิดข้อผิดพลาด",
+    "errorDesc": "คุณสามารถรีเซ็ตการตั้งค่าหรือโหลดหน้านี้ใหม่ได้",
+    "errorReset": "รีเซ็ต",
+    "errorReload": "โหลดใหม่"
   }
 };
 

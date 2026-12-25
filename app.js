@@ -57,11 +57,13 @@
       nextBtn: (n) => `下一題 (${n}/5) →`,
       finishBtn: '查看 5 題結算海報 →',
       sumKicker: 'DAILY EXHIBITION COMPLETE',
+      sumKickerPractice: 'PRACTICE EXHIBITION COMPLETE',
       sumTitleDaily: '今日 5 色狙擊結算',
       sumTitlePractice: '練習模式 5 色結算',
       avgDe: (de) => `平均 ΔE ${de}`,
       copyBtn: '📋 複製 Wordle 戰績',
       downloadBtn: '🖼️ 下載色票海報 (PNG)',
+      shareBtn: '↗ 分享挑戰',
       replayPractice: '🎲 再來 5 題（練習模式）',
       replayDaily: '↺ 重新挑戰今日 5 題',
       copiedToast: '已複製 Wordle 戰績，快去分享！',
@@ -109,11 +111,13 @@
       nextBtn: (n) => `Next Color (${n}/5) →`,
       finishBtn: 'View Final Gallery →',
       sumKicker: 'DAILY EXHIBITION COMPLETE',
+      sumKickerPractice: 'PRACTICE EXHIBITION COMPLETE',
       sumTitleDaily: 'Daily 5-Color Verdict',
       sumTitlePractice: 'Practice Run Summary',
       avgDe: (de) => `Avg ΔE ${de}`,
       copyBtn: '📋 Copy Wordle Result',
       downloadBtn: '🖼️ Download Poster (PNG)',
+      shareBtn: '↗ Share',
       replayPractice: '🎲 Play 5 New Colors (Practice)',
       replayDaily: "↺ Replay Today's Daily 5",
       copiedToast: 'Result copied! Ready to share.',
@@ -325,12 +329,21 @@
   const SOUND_KEY = 'chroma-daily.sound';
   const LANG_KEY = 'chroma-daily.language';
   const DAILY_KEY = 'chroma-daily.daily.v1';
+  const SCHEMA_VERSION = 1;
+  const OFFICIAL_URL = 'https://peterkuo.github.io/chroma-daily/';
+
+  function readStore(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function writeStore(key, value) {
+    try { localStorage.setItem(key, value); return true; } catch { return false; }
+  }
+  function removeStore(key) {
+    try { localStorage.removeItem(key); } catch {}
+  }
 
   let audioCtx = null;
-  let soundEnabled = true;
-  try {
-    if (localStorage.getItem(SOUND_KEY) === '0') soundEnabled = false;
-  } catch {}
+  let soundEnabled = readStore(SOUND_KEY) !== '0';
 
   function playTone(freq, duration = 0.08, type = 'sine', gainVal = 0.06, delay = 0) {
     if (!soundEnabled) return;
@@ -378,7 +391,7 @@
   const today = getTodayInfo();
 
   let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-  try { choice ||= matchLanguage(localStorage.getItem(LANG_KEY)); } catch {}
+  choice ||= matchLanguage(readStore(LANG_KEY));
 
   el('version').textContent = RELEASE;
   language.add(new Option('', 'auto'));
@@ -435,57 +448,58 @@
   }
 
   /* =========================================================
-     7. PERSISTENCE (getItem / setItem / removeItem only for history.mjs)
+     7. PERSISTENCE (isolated safe wrappers for history.mjs)
      ========================================================= */
   function saveDailyResult() {
     if (state.mode !== 'daily' || state.results.length !== 5) return;
-    try {
-      const payload = {
-        dateKey: today.dateKey,
-        results: state.results.map(r => ({
-          hex: r.target.hex,
-          userHex: r.userHex,
-          score: r.score,
-          deltaE: r.deltaE
-        }))
-      };
-      localStorage.setItem(DAILY_KEY, JSON.stringify(payload));
-    } catch {}
+    const payload = {
+      schemaVersion: SCHEMA_VERSION,
+      dateKey: today.dateKey,
+      results: state.results.map(r => ({
+        hex: r.target.hex,
+        userHex: r.userHex,
+        score: r.score,
+        deltaE: r.deltaE
+      }))
+    };
+    writeStore(DAILY_KEY, JSON.stringify(payload));
   }
 
   function loadDailyResult() {
+    const raw = readStore(DAILY_KEY);
+    if (!raw) return null;
+    let parsed;
     try {
-      const raw = localStorage.getItem(DAILY_KEY);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      if (parsed?.dateKey !== today.dateKey || !Array.isArray(parsed.results) || parsed.results.length !== 5) {
-        return null;
-      }
-      const dailyColors = pickFiveColors('CHROMA-DAILY-' + today.dateKey);
-      const restored = [];
-      for (let i = 0; i < 5; i++) {
-        const entry = parsed.results[i];
-        if (!entry || entry.hex !== dailyColors[i].hex || !/^#[0-9A-F]{6}$/i.test(entry.userHex)) return null;
-        const score = Number(entry.score);
-        const deltaE = Number(entry.deltaE);
-        if (!Number.isFinite(score) || !Number.isFinite(deltaE)) return null;
-        restored.push({
-          target: dailyColors[i],
-          userHex: entry.userHex.toUpperCase(),
-          score,
-          deltaE
-        });
-      }
-      return { colors: dailyColors, results: restored };
+      parsed = JSON.parse(raw);
     } catch {
+      removeStore(DAILY_KEY);
       return null;
     }
+    if (!parsed || typeof parsed !== 'object') return null;
+    if (parsed.schemaVersion !== undefined && parsed.schemaVersion !== SCHEMA_VERSION) return null;
+    if (parsed.dateKey !== today.dateKey || !Array.isArray(parsed.results) || parsed.results.length !== 5) {
+      return null;
+    }
+    const dailyColors = pickFiveColors('CHROMA-DAILY-' + today.dateKey);
+    const restored = [];
+    for (let i = 0; i < 5; i++) {
+      const entry = parsed.results[i];
+      if (!entry || entry.hex !== dailyColors[i].hex || !/^#[0-9A-F]{6}$/i.test(String(entry.userHex || ''))) return null;
+      const score = Number(entry.score);
+      const deltaE = Number(entry.deltaE);
+      if (!Number.isFinite(score) || score < 0 || score > 100 || !Number.isFinite(deltaE) || deltaE < 0) return null;
+      restored.push({
+        target: dailyColors[i],
+        userHex: entry.userHex.toUpperCase(),
+        score,
+        deltaE
+      });
+    }
+    return { colors: dailyColors, results: restored };
   }
 
   function clearDailyResult() {
-    try {
-      localStorage.removeItem(DAILY_KEY);
-    } catch {}
+    removeStore(DAILY_KEY);
   }
 
   /* =========================================================
@@ -564,6 +578,9 @@
 
   function startMemorizeCountdown() {
     const DURATION = 5000;
+    el('bigCountdown').textContent = '5.0';
+    el('timerPillText').textContent = '5.0s';
+    el('countdownBarFill').style.width = '100%';
     state.timerEnd = performance.now() + DURATION;
 
     function tick(now) {
@@ -696,6 +713,7 @@
 
     const targetPane = el('targetPane');
     const userPane = el('userPane');
+    el('gameStage').dataset.phase = state.phase;
 
     el('panelMemorize').classList.toggle('hidden', state.phase !== 'memorize');
     el('panelMix').classList.toggle('hidden', state.phase !== 'mix');
@@ -788,6 +806,7 @@
     el('valH').textContent = Math.round(h) + '°';
     el('valS').textContent = Math.round(s * 100) + '%';
     el('valB').textContent = Math.round(v * 100) + '%';
+    el('svPad').setAttribute('aria-valuetext', `S ${Math.round(s * 100)}%, B ${Math.round(v * 100)}%`);
   }
 
   function renderSummary() {
@@ -801,7 +820,7 @@
     const avgDe = state.results.reduce((acc, r) => acc + r.deltaE, 0) / 5;
     const overallRank = getRankForScore(avgScore);
 
-    el('sumKicker').textContent = t.sumKicker;
+    el('sumKicker').textContent = state.mode === 'daily' ? t.sumKicker : t.sumKickerPractice;
     el('sumTitle').textContent = state.mode === 'daily' ? t.sumTitleDaily : t.sumTitlePractice;
     el('sumScore').textContent = avgScore.toFixed(1) + '%';
     el('sumRankLine').textContent = `${overallRank.icon} ${overallRank.title} · ${t.avgDe(avgDe.toFixed(1))}`;
@@ -952,7 +971,9 @@
     ctx.font = '600 20px monospace';
     ctx.fillText(t.posterFooter, 96, H - 82);
 
-    const filename = `chroma-daily-${today.dateKey}.png`;
+    const filename = state.mode === 'daily'
+      ? `chroma-daily-${today.dateKey}.png`
+      : `chroma-daily-practice-${today.dateKey}.png`;
     if (typeof canvas.toBlob === 'function') {
       canvas.toBlob((blob) => {
         if (blob) saveBlob(blob, filename);
@@ -991,6 +1012,7 @@
     };
     target.addEventListener('pointerdown', (e) => {
       dragging = true;
+      target.classList.add('dragging');
       try { target.setPointerCapture(e.pointerId); } catch {}
       handle(e);
     });
@@ -998,7 +1020,10 @@
       if (!dragging) return;
       handle(e);
     });
-    const end = () => { dragging = false; };
+    const end = () => {
+      dragging = false;
+      target.classList.remove('dragging');
+    };
     target.addEventListener('pointerup', end);
     target.addEventListener('pointercancel', end);
   }
@@ -1061,6 +1086,7 @@
     el('titleRev').textContent = t.titleRev;
     el('btnCopyShare').textContent = t.copyBtn;
     el('btnDownloadPoster').textContent = t.downloadBtn;
+    el('btnShare').textContent = t.shareBtn;
     el('btnPlayPractice').textContent = t.replayPractice;
     el('btnReplayDaily').textContent = t.replayDaily;
     el('svPad').setAttribute('aria-label', t.svAria);
@@ -1077,15 +1103,50 @@
     node.textContent = msg;
     node.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => node.classList.remove('show'), 2300);
+    toastTimer = setTimeout(() => node.classList.remove('show'), 1800);
+  }
+
+  function getCleanShareUrl() {
+    if (location.protocol === 'https:' && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) {
+      return location.origin + location.pathname;
+    }
+    return OFFICIAL_URL;
+  }
+
+  function copyPlainText(text, okMsg, failMsg) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(
+        () => showToast(okMsg),
+        () => fallbackCopy(text, okMsg, failMsg)
+      );
+    } else {
+      fallbackCopy(text, okMsg, failMsg);
+    }
+  }
+
+  async function shareAction(includeResult) {
+    const ct = messages[currentLang()] || messages.en;
+    const gt = gameText();
+    const url = getCleanShareUrl();
+    const payload = includeResult
+      ? { title: gt.appTitle, text: buildShareText(), url }
+      : { title: gt.appTitle, url };
+
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share(payload);
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    copyPlainText(url, ct.shareCopied, ct.shareFailed);
   }
 
   language.onchange = () => {
     choice = matchLanguage(language.value);
-    try {
-      if (choice) localStorage.setItem(LANG_KEY, choice);
-      else localStorage.removeItem(LANG_KEY);
-    } catch {}
+    if (choice) writeStore(LANG_KEY, choice);
+    else removeStore(LANG_KEY);
     if (location.protocol !== 'file:') {
       const url = new URL(location.href);
       url.searchParams.delete('lang');
@@ -1099,6 +1160,8 @@
   });
 
   el('help').onclick = () => dialog.showModal();
+  el('shareApp').addEventListener('click', () => shareAction(false));
+  el('btnShare').addEventListener('click', () => shareAction(true));
   el('btnSkipMem').addEventListener('click', enterMixPhase);
   el('btnLock').addEventListener('click', submitMix);
   el('btnNext').addEventListener('click', nextStep);
@@ -1109,25 +1172,17 @@
 
   el('btnSound').addEventListener('click', () => {
     soundEnabled = !soundEnabled;
-    try { localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0'); } catch {}
+    writeStore(SOUND_KEY, soundEnabled ? '1' : '0');
     updateSoundButton();
     if (soundEnabled) sfxClick();
   });
 
   el('btnCopyShare').addEventListener('click', () => {
-    const text = buildShareText();
     const t = gameText();
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      navigator.clipboard.writeText(text).then(
-        () => showToast(t.copiedToast),
-        () => fallbackCopy(text, t)
-      );
-    } else {
-      fallbackCopy(text, t);
-    }
+    copyPlainText(buildShareText(), t.copiedToast, t.copyFailToast);
   });
 
-  function fallbackCopy(text, t) {
+  function fallbackCopy(text, okMsg, failMsg) {
     try {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -1137,18 +1192,47 @@
       ta.select();
       const ok = document.execCommand('copy');
       ta.remove();
-      showToast(ok ? t.copiedToast : t.copyFailToast);
+      showToast(ok ? okMsg : failMsg);
     } catch {
-      showToast(t.copyFailToast);
+      showToast(failMsg);
     }
   }
 
   el('btnDownloadPoster').addEventListener('click', downloadPoster);
 
+  /* Global error escape hatch */
+  function showErrorBanner() {
+    const banner = el('errorBanner');
+    if (banner) banner.hidden = false;
+  }
+  function safeReload() {
+    history.go(0);
+  }
+  el('btnErrorReset').addEventListener('click', () => {
+    removeStore(LANG_KEY);
+    removeStore(SOUND_KEY);
+    removeStore(DAILY_KEY);
+    safeReload();
+  });
+  el('btnErrorReload').addEventListener('click', safeReload);
+  window.addEventListener('error', (event) => {
+    if (event && event.message && /ResizeObserver loop/i.test(event.message)) return;
+    showErrorBanner();
+  });
+  window.addEventListener('unhandledrejection', () => {
+    showErrorBanner();
+  });
+
   window.addEventListener('keydown', (e) => {
-    if (dialog.open) return;
+    const tag = document.activeElement?.tagName;
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    if (!dialog.open && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && e.key === '?') {
+      e.preventDefault();
+      dialog.showModal();
+      return;
+    }
+    if (dialog.open || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'Space' || e.code === 'Enter') {
-      const tag = document.activeElement?.tagName;
       if (tag === 'BUTTON' || tag === 'SELECT' || tag === 'A' || tag === 'INPUT' || tag === 'TEXTAREA') return;
       if (state.phase === 'memorize') { e.preventDefault(); enterMixPhase(); }
       else if (state.phase === 'mix') { e.preventDefault(); submitMix(); }

@@ -4,7 +4,7 @@
 
 A minimalist daily 5-color memory challenge scored with true **CIEDE2000 (ΔE00)** perceptual color difference. Zero sign-ups, zero ads, instant load, and 100% offline-ready.
 
-> Current release: **v001 · Beta** (English & Traditional Chinese game UI; 18-language help/install chrome).
+> Current release: **v002 · Beta** (English & Traditional Chinese game UI; 18-language help/share/error/install chrome).
 
 ## Features
 
@@ -12,7 +12,7 @@ A minimalist daily 5-color memory challenge scored with true **CIEDE2000 (ΔE00)
 - **Practice Mode:** Unlimited randomized 5-color runs for warm-ups or training.
 - **5-Second Memorize → Blind Mix → Dual-Swatch Reveal:** Study the swatch (or tap to jump right in), recreate it with the touch-friendly 2D saturation/brightness pad and hue spectrum bar (also supports keyboard arrow keys), and compare side by side.
 - **True CIEDE2000 (ΔE00) Scoring:** Exact sRGB → D65 XYZ → CIELAB → CIEDE2000 color difference mapped to a 0–100% accuracy score with hue, saturation, and lightness shift diagnostics.
-- **Shareable Results (Client-Side Only):** Copy a spoiler-free Wordle-style text summary or export a `1080×1350` Pantone-style PNG gallery poster generated locally via HTML5 Canvas.
+- **Shareable Results (Client-Side Only):** Copy a spoiler-free Wordle-style text summary, export a `1080×1350` Pantone-style PNG gallery poster generated locally via HTML5 Canvas, or use the one-tap **Share** button (native share sheet with clean URL clipboard fallback).
 - **Subtle WebAudio Micro-SFX:** Gesture-unlocked, zero external audio assets, toggleable mute with no silent keep-alive audio.
 
 ## Platforms & Install
@@ -31,7 +31,7 @@ Works on iPhone, iPad, Android phones and tablets, and desktop browsers.
 
 ## Languages
 
-`v001 · Beta` provides full game UI translations in **English** (`en`) and **Traditional Chinese (`zh-TW`)** (other locales fall back to English for gameplay text), while the Help, install, update, history, and directory labels support all 18 languages.
+`v002 · Beta` provides full game UI translations in **English** (`en`) and **Traditional Chinese (`zh-TW`)** (other locales fall back to English for gameplay text), while the Help, share, recovery, install, update, history, and directory labels support all 18 languages.
 
 ## Privacy & Analytics
 

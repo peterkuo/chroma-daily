@@ -8,9 +8,14 @@
   <meta name="apple-mobile-web-app-title" content="Chroma Daily">
   <meta name="application-name" content="Chroma Daily">
   <meta name="description" content="Chroma Daily — a minimalist daily 5-color memory challenge scored with true CIEDE2000 color difference. Free, ad-free, offline-ready.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chroma Daily">
+  <meta property="og:description" content="Chroma Daily — a minimalist daily 5-color memory challenge scored with true CIEDE2000 color difference. Free, ad-free, offline-ready.">
   <title>Chroma Daily</title>
   <!-- web:head -->
   <link rel="canonical" href="https://peterkuo.github.io/chroma-daily/">
+  <meta property="og:url" content="https://peterkuo.github.io/chroma-daily/">
+  <meta property="og:image" content="https://peterkuo.github.io/chroma-daily/icons/app-512.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
   <link rel="apple-touch-icon" href="./icons/app-180.png">
@@ -166,10 +171,22 @@
       <div class="summary-actions">
         <button class="btn btn-primary" id="btnCopyShare" type="button">📋 Copy Wordle Result</button>
         <button class="btn btn-secondary" id="btnDownloadPoster" type="button">🖼️ Download Poster (PNG)</button>
-        <button class="btn btn-secondary btn-full" id="btnPlayPractice" type="button">🎲 Play 5 New Colors (Practice)</button>
+        <button class="btn btn-secondary" id="btnShare" type="button">↗ Share</button>
+        <button class="btn btn-secondary" id="btnPlayPractice" type="button">🎲 Play 5 New Colors (Practice)</button>
         <button class="btn btn-ghost btn-full hidden" id="btnReplayDaily" type="button">↺ Replay Today's Daily 5</button>
       </div>
     </section>
+  </div>
+
+  <div class="error-banner" id="errorBanner" role="alert" hidden>
+    <div class="error-copy">
+      <strong id="errorTitle" data-text="errorTitle">Something went wrong</strong>
+      <p id="errorDesc" data-text="errorDesc">You can reset saved settings or reload the page to recover.</p>
+    </div>
+    <div class="error-actions">
+      <button class="btn btn-secondary" id="btnErrorReset" type="button" data-text="errorReset">Reset settings</button>
+      <button class="btn btn-primary" id="btnErrorReload" type="button" data-text="errorReload">Reload</button>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -185,6 +202,7 @@
       <p data-text="howPlayStep2"></p>
       <p data-text="howPlayStep3"></p>
       <p data-text="howPlayPrefs"></p>
+      <button id="shareApp" type="button" class="help-share-btn" data-text="shareApp">↗ Share this app</button>
     </div>
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
