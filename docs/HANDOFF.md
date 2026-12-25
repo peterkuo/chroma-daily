@@ -29,7 +29,8 @@
 - 2026-12-25：自 `webapp-kit` 最新範本建立並保留 `.webapp-kit` 基準與 `docs/WEBAPP-RULES.md` 快照。
 
 ## 共用 webApps.html 與 GitHub 公開 webApps 目錄各自的登記及驗收狀態
-- 將於正式站驗證完成後同步（狀態待發布後回填）。
+- **GitHub 公開目錄 `webApps`**：已收錄 `chroma-daily`（`v001 · Beta`，`data-beta` 標籤、18 語系名稱與簡介、分類 `fun`、雙語 SEO 介紹頁與 `sitemap.xml`），`webApps/tools/verify.mjs` 36/36 PASS，已推送 `webApps v105`（`f5bbbaeeeb65becb8deaa0328b3c823edc3f3478`）。`sitemap-sync` 因本機 DNS 解析 `*.github.io` 異常暫列 `pending`，待網路恢復後於乾淨 `webApps main` 重跑 `node tools/publish.mjs` 即可補完。
+- **本機共用清單 `webApps.html`**：已透過 `catalog.mjs --add chroma-daily "每日調色狙擊手"` 登記，並執行 `catalog.mjs --refresh`。
 
 ## 本機預覽、測試、建置及發布指令
 ```sh
@@ -41,8 +42,8 @@ node tools/publish.mjs
 ```
 
 ## GitHub 儲存庫、分支、Pages 來源、正式網址
-- 儲存庫：`https://github.com/peterkuo/chroma-daily`（公開）
-- 分支 / Pages 來源：`main` 根目錄 `/`
+- 儲存庫：`https://github.com/peterkuo/chroma-daily`（公開，首發提交 `07dd55a214363412929373004b3c92f007f7ba6f`）
+- 分支 / Pages 來源：`main` 根目錄 `/`（Deployment `#8832937831` 狀態 `success`，`https_enforced: true`）
 - 正式網址：`https://peterkuo.github.io/chroma-daily/`
 
 ## 如何查核線上版本與本機待發布內容
