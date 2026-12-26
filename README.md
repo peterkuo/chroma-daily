@@ -4,7 +4,7 @@
 
 A minimalist daily 5-color memory challenge scored with true **CIEDE2000 (ΔE00)** perceptual color difference. Zero sign-ups, zero ads, instant load, and 100% offline-ready.
 
-> Current release: **v002 · Beta** (English & Traditional Chinese game UI; 18-language help/share/error/install chrome).
+> Current release: **v004** (English & Traditional Chinese game UI; 18-language help/share/error/install chrome).
 
 ## Features
 
@@ -31,7 +31,7 @@ Works on iPhone, iPad, Android phones and tablets, and desktop browsers.
 
 ## Languages
 
-`v002 · Beta` provides full game UI translations in **English** (`en`) and **Traditional Chinese (`zh-TW`)** (other locales fall back to English for gameplay text), while the Help, share, recovery, install, update, history, and directory labels support all 18 languages.
+Chroma Daily provides full game UI translations in **English** (`en`) and **Traditional Chinese (`zh-TW`)** (other locales fall back to English for gameplay text), while the Help, share, recovery, install, update, history, and directory labels support all 18 languages.
 
 ## Privacy & Analytics
 

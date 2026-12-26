@@ -45,6 +45,17 @@
       soundOff: '開啟音效',
       targetBadge: '目標色 TARGET',
       userBadge: '你的調色 YOUR MIX',
+      kickerReady: 'READY · 5S MEMORIZE',
+      titleReady: '準備好挑戰今日 5 色了嗎？',
+      hintReady: '按下開始後才會掀開第 1 張色票並啟動 5 秒倒數，絕不突襲。',
+      startChallengeBtn: '開始 5 秒記憶挑戰 →',
+      readyCardName: '今日精選色票',
+      readyCardLore: '按下「開始」掀開第 1 題目標色，展開 5 題盲調對決。',
+      memCardName: '凝視記色中…',
+      memCardLore: '記住這個色調，鎖定送出後將揭曉經典色票名稱與故事。',
+      blindCode: 'BLIND MIX',
+      blindCardName: '??? · 盲調記憶中',
+      blindCardLore: '憑視覺記憶調色，鎖定送出後揭曉真實色票。',
       kickerMem: 'PHASE 01 · 5 秒記憶',
       titleMem: '凝視並記住這個顏色',
       hintMem: '倒數結束後色票將蓋上遮罩，請憑直覺調出最接近的顏色。',
@@ -52,7 +63,7 @@
       kickerMix: 'PHASE 02 · 盲調狙擊',
       titleMix: '憑記憶調出目標色',
       lockBtn: '鎖定送出',
-      kickerRev: 'PHASE 03 · CIELAB ΔE 校色報告',
+      kickerRev: 'PHASE 03 · CIELAB ΔE 校色報告（ΔE < 2 幾乎肉眼難辨）',
       titleRev: '雙色票精準度對決',
       nextBtn: (n) => `下一題 (${n}/5) →`,
       finishBtn: '查看 5 題結算海報 →',
@@ -61,23 +72,27 @@
       sumTitleDaily: '今日 5 色狙擊結算',
       sumTitlePractice: '練習模式 5 色結算',
       avgDe: (de) => `平均 ΔE ${de}`,
-      copyBtn: '📋 複製 Wordle 戰績',
-      downloadBtn: '🖼️ 下載色票海報 (PNG)',
-      shareBtn: '↗ 分享挑戰',
-      replayPractice: '🎲 再來 5 題（練習模式）',
-      replayDaily: '↺ 重新挑戰今日 5 題',
-      copiedToast: '已複製 Wordle 戰績，快去分享！',
-      copyFailToast: '無法自動複製，請手動選取上方戰績文字。',
+      copyBtn: '複製並分享戰績',
+      downloadBtn: '匯出／分享海報 (PNG)',
+      replayPractice: '再來 5 題（練習模式）',
+      replayDaily: '重新挑戰今日 5 題',
+      confirmReplayDaily: '確定重玩今日 5 題？（將覆蓋紀錄）',
+      confirmSwitchToast: '再次點擊以切換模式（將清除本局進度）',
+      confirmReplayToast: '再次點擊以重新挑戰（將覆蓋今日紀錄）',
+      copiedToast: '已複製完整戰績與網址，快去分享！',
+      copyFailToast: '無法自動複製，請檢查瀏覽器剪貼簿權限。',
       posterToast: '已下載 Pantone 色票海報 PNG！',
+      posterSharedToast: '已開啟海報分享！',
       ranks: [
-        { min: 95, emoji: '🟩', icon: '🏆', title: '人間校色儀', comment: '你的視網膜是不是有 Pantone 認證？幾乎零色差！' },
-        { min: 88, emoji: '🟩', icon: '🎨', title: '資深藝術指導', comment: '極高色彩敏銳度，印刷廠老闆看到你都會怕。' },
-        { min: 78, emoji: '🟨', icon: '✨', title: '設計師認證', comment: '色感相當不錯，只差一咪咪就能通靈色票。' },
-        { min: 62, emoji: '🟧', icon: '🖌️', title: '靠感覺派畫家', comment: '大方向對了，但甲方可能會說「再調暖一點點」。' },
-        { min: 0,  emoji: '🟥', icon: '🫠', title: '差點色盲', comment: '大膽的抽象派詮釋！建議先關掉手機的夜間護眼模式。' }
+        { min: 95, emoji: '🟩', title: '人間校色儀', comment: '你的視網膜是不是有 Pantone 認證？幾乎零色差！' },
+        { min: 88, emoji: '🟩', title: '資深藝術指導', comment: '極高色彩敏銳度，印刷廠老闆看到你都會怕。' },
+        { min: 78, emoji: '🟨', title: '設計師認證', comment: '色感相當不錯，只差一咪咪就能通靈色票。' },
+        { min: 62, emoji: '🟧', title: '靠感覺派畫家', comment: '大方向對了，但甲方可能會說「再調暖一點點」。' },
+        { min: 0,  emoji: '🟥', title: '差點色盲', comment: '大膽的抽象派詮釋！建議先關掉手機的夜間護眼模式。' }
       ],
       tipHueOk: '色相極準 ✓',
       tipHueShift: (d) => d > 0 ? `色相偏順時針 +${Math.round(d)}°` : `色相偏逆時針 ${Math.round(d)}°`,
+      tipChromaOk: '低飽和色調準確 ✓',
       tipSatOk: '飽和度精準 ✓',
       tipSatHigh: '飽和度偏高',
       tipSatLow: '飽和度偏淡',
@@ -99,6 +114,17 @@
       soundOff: 'Unmute sound',
       targetBadge: 'TARGET',
       userBadge: 'YOUR MIX',
+      kickerReady: 'READY · 5S MEMORIZE',
+      titleReady: 'Ready for Today’s 5 Colors?',
+      hintReady: 'The 5-second countdown starts only when you reveal swatch #1.',
+      startChallengeBtn: 'Start 5-Second Challenge →',
+      readyCardName: 'Curated Swatch #01',
+      readyCardLore: 'Tap Start to reveal the first color and begin your 5-round challenge.',
+      memCardName: 'Memorizing swatch…',
+      memCardLore: 'Focus on the hue — its iconic name and story unlock on reveal.',
+      blindCode: 'BLIND MIX',
+      blindCardName: '??? · Mixing from memory',
+      blindCardLore: 'Trust your eye — lock in your mix to reveal this iconic swatch.',
       kickerMem: 'PHASE 01 · 5S MEMORIZE',
       titleMem: 'Study & Memorize This Hue',
       hintMem: 'The swatch hides when time runs out. Recreate it purely from memory.',
@@ -106,7 +132,7 @@
       kickerMix: 'PHASE 02 · BLIND MIX',
       titleMix: 'Recreate From Memory',
       lockBtn: 'Lock In Color',
-      kickerRev: 'PHASE 03 · CIELAB ΔE ANALYSIS',
+      kickerRev: 'PHASE 03 · CIELAB ΔE ANALYSIS (ΔE < 2 ≈ imperceptible)',
       titleRev: 'Swatch-to-Swatch Verdict',
       nextBtn: (n) => `Next Color (${n}/5) →`,
       finishBtn: 'View Final Gallery →',
@@ -115,23 +141,27 @@
       sumTitleDaily: 'Daily 5-Color Verdict',
       sumTitlePractice: 'Practice Run Summary',
       avgDe: (de) => `Avg ΔE ${de}`,
-      copyBtn: '📋 Copy Wordle Result',
-      downloadBtn: '🖼️ Download Poster (PNG)',
-      shareBtn: '↗ Share',
-      replayPractice: '🎲 Play 5 New Colors (Practice)',
-      replayDaily: "↺ Replay Today's Daily 5",
-      copiedToast: 'Result copied! Ready to share.',
-      copyFailToast: 'Copy blocked. Select the text box above manually.',
+      copyBtn: 'Copy & Share Result',
+      downloadBtn: 'Export / Share Poster',
+      replayPractice: 'Play 5 New Colors (Practice)',
+      replayDaily: "Replay Today's Daily 5",
+      confirmReplayDaily: "Confirm Replay Today's Daily 5?",
+      confirmSwitchToast: 'Tap again to switch mode (clears current run).',
+      confirmReplayToast: 'Tap again to replay today (replaces saved score).',
+      copiedToast: 'Result & link copied! Ready to share.',
+      copyFailToast: 'Copy blocked. Check browser clipboard permissions.',
       posterToast: 'Pantone poster PNG downloaded!',
+      posterSharedToast: 'Poster ready to share!',
       ranks: [
-        { min: 95, emoji: '🟩', icon: '🏆', title: 'Human Colorimeter', comment: 'Are your retinas factory-calibrated by Pantone? Uncanny.' },
-        { min: 88, emoji: '🟩', icon: '🎨', title: 'Senior Art Director', comment: 'Razor-sharp eye. Print shops fear your proofing notes.' },
-        { min: 78, emoji: '🟨', icon: '✨', title: 'Certified Designer', comment: 'Strong chromatic instinct — just a hair away from perfection.' },
-        { min: 62, emoji: '🟧', icon: '🖌️', title: 'Vibes-Only Painter', comment: 'Right neighborhood, though the client wants it "slightly warmer".' },
-        { min: 0,  emoji: '🟥', icon: '🫠', title: 'Chromatic Chaos', comment: 'Bold abstract interpretation! Maybe turn off Night Shift first.' }
+        { min: 95, emoji: '🟩', title: 'Human Colorimeter', comment: 'Are your retinas factory-calibrated by Pantone? Uncanny.' },
+        { min: 88, emoji: '🟩', title: 'Senior Art Director', comment: 'Razor-sharp eye. Print shops fear your proofing notes.' },
+        { min: 78, emoji: '🟨', title: 'Certified Designer', comment: 'Strong chromatic instinct — just a hair away from perfection.' },
+        { min: 62, emoji: '🟧', title: 'Vibes-Only Painter', comment: 'Right neighborhood, though the client wants it "slightly warmer".' },
+        { min: 0,  emoji: '🟥', title: 'Chromatic Chaos', comment: 'Bold abstract interpretation! Maybe turn off Night Shift first.' }
       ],
       tipHueOk: 'Hue spot-on ✓',
       tipHueShift: (d) => d > 0 ? `Hue shifted +${Math.round(d)}°` : `Hue shifted ${Math.round(d)}°`,
+      tipChromaOk: 'Muted tone spot-on ✓',
       tipSatOk: 'Saturation spot-on ✓',
       tipSatHigh: 'Too saturated',
       tipSatLow: 'Too muted',
@@ -511,15 +541,41 @@
     colors: [],
     round: 0,
     phase: 'memorize', // 'memorize' | 'mix' | 'reveal' | 'summary'
+    awaitingStart: false,
     results: [],
     userHSV: { h: 200, s: 0.35, v: 0.65 },
     timerId: null,
-    timerEnd: 0
+    timerEnd: 0,
+    timerRemaining: 5000,
+    timerPaused: false,
+    pendingConfirm: null,
+    pendingConfirmTimer: null
   };
 
   // Update guard for installed manual updates
   window.chromaCanUpdate = () =>
     state.phase === 'summary' || (state.phase === 'memorize' && state.round === 0 && state.results.length === 0);
+
+  function clearPendingConfirm() {
+    state.pendingConfirm = null;
+    if (state.pendingConfirmTimer) {
+      clearTimeout(state.pendingConfirmTimer);
+      state.pendingConfirmTimer = null;
+    }
+    const replayLabel = el('btnReplayDaily')?.querySelector('.btn-label');
+    if (replayLabel) replayLabel.textContent = gameText().replayDaily;
+  }
+
+  function armPendingConfirm(key, toastMsg) {
+    clearPendingConfirm();
+    state.pendingConfirm = key;
+    if (key === 'replay-daily') {
+      const replayLabel = el('btnReplayDaily')?.querySelector('.btn-label');
+      if (replayLabel) replayLabel.textContent = gameText().confirmReplayDaily;
+    }
+    showToast(toastMsg);
+    state.pendingConfirmTimer = setTimeout(clearPendingConfirm, 3500);
+  }
 
   function clearTimer() {
     if (state.timerId) {
@@ -528,8 +584,9 @@
     }
   }
 
-  function startSession(mode, forceFresh = false) {
+  function startSession(mode, forceFresh = false, requireStartClick = false) {
     clearTimer();
+    clearPendingConfirm();
     state.mode = mode;
     el('btnDaily').classList.toggle('active', mode === 'daily');
     el('btnDaily').setAttribute('aria-selected', String(mode === 'daily'));
@@ -544,6 +601,7 @@
         state.results = saved.results;
         state.round = 4;
         state.phase = 'summary';
+        state.awaitingStart = false;
         updateTopIssueTag();
         renderSummary();
         return;
@@ -559,13 +617,16 @@
     el('summaryStage').classList.add('hidden');
     el('gameStage').classList.remove('hidden');
     updateTopIssueTag();
-    startRound(0);
+    startRound(0, requireStartClick);
   }
 
-  function startRound(idx) {
+  function startRound(idx, requireStartClick = false) {
     clearTimer();
     state.round = idx;
     state.phase = 'memorize';
+    state.awaitingStart = requireStartClick;
+    state.timerRemaining = 5000;
+    state.timerPaused = false;
     state.userHSV = {
       h: Math.floor((idx * 73 + 35) % 360),
       s: 0.32,
@@ -573,22 +634,49 @@
     };
     renderProgress();
     renderCurrentRound();
-    startMemorizeCountdown();
+    if (requireStartClick) {
+      el('bigCountdown').textContent = '5.0';
+      el('timerPillText').textContent = '5.0s';
+      el('countdownBarFill').style.width = '100%';
+    } else {
+      startMemorizeCountdown(5000);
+    }
   }
 
-  function startMemorizeCountdown() {
-    const DURATION = 5000;
-    el('bigCountdown').textContent = '5.0';
-    el('timerPillText').textContent = '5.0s';
-    el('countdownBarFill').style.width = '100%';
-    state.timerEnd = performance.now() + DURATION;
+  function beginMemorizeFromReady() {
+    if (!state.awaitingStart) return;
+    sfxClick();
+    state.awaitingStart = false;
+    renderProgress();
+    renderCurrentRound();
+    startMemorizeCountdown(5000);
+  }
+
+  function startMemorizeCountdown(durationMs = 5000) {
+    clearTimer();
+    const TOTAL = 5000;
+    const remInit = Math.max(0, Math.min(TOTAL, durationMs));
+    state.timerRemaining = remInit;
+    state.timerPaused = false;
+    const secInit = (remInit / 1000).toFixed(1);
+    el('bigCountdown').textContent = secInit;
+    el('timerPillText').textContent = secInit + 's';
+    el('countdownBarFill').style.width = ((remInit / TOTAL) * 100) + '%';
+
+    if (dialog.open || document.visibilityState !== 'visible') {
+      state.timerPaused = true;
+      return;
+    }
+
+    state.timerEnd = performance.now() + remInit;
 
     function tick(now) {
       const rem = Math.max(0, state.timerEnd - now);
+      state.timerRemaining = rem;
       const sec = (rem / 1000).toFixed(1);
       el('bigCountdown').textContent = sec;
       el('timerPillText').textContent = sec + 's';
-      el('countdownBarFill').style.width = ((rem / DURATION) * 100) + '%';
+      el('countdownBarFill').style.width = ((rem / TOTAL) * 100) + '%';
 
       if (rem <= 0) {
         state.timerId = null;
@@ -598,6 +686,21 @@
       }
     }
     state.timerId = requestAnimationFrame(tick);
+  }
+
+  function pauseMemorizeCountdown() {
+    if (state.phase !== 'memorize' || state.awaitingStart) return;
+    if (state.timerId) {
+      state.timerRemaining = Math.max(0, state.timerEnd - performance.now());
+      clearTimer();
+      state.timerPaused = true;
+    }
+  }
+
+  function resumeMemorizeCountdown() {
+    if (state.phase !== 'memorize' || state.awaitingStart || !state.timerPaused) return;
+    if (dialog.open || document.visibilityState !== 'visible') return;
+    startMemorizeCountdown(state.timerRemaining);
   }
 
   function enterMixPhase() {
@@ -666,7 +769,10 @@
   function updateSoundButton() {
     const t = gameText();
     const btn = el('btnSound');
-    btn.textContent = soundEnabled ? '🔊' : '🔇';
+    const onIcon = btn.querySelector('.icon-sound-on');
+    const offIcon = btn.querySelector('.icon-sound-off');
+    if (onIcon) onIcon.classList.toggle('hidden', !soundEnabled);
+    if (offIcon) offIcon.classList.toggle('hidden', soundEnabled);
     btn.setAttribute('aria-pressed', String(soundEnabled));
     btn.setAttribute('aria-label', soundEnabled ? t.soundOn : t.soundOff);
     btn.setAttribute('title', soundEnabled ? t.soundOn : t.soundOff);
@@ -691,7 +797,7 @@
         right.className = 'prog-swatch-half';
         right.style.backgroundColor = res.userHex;
         sw.append(left, right);
-      } else if (i === state.round && state.phase === 'memorize' && state.colors[i]) {
+      } else if (i === state.round && state.phase === 'memorize' && !state.awaitingStart && state.colors[i]) {
         sw.style.backgroundColor = state.colors[i].hex;
       }
       const lbl = document.createElement('span');
@@ -707,34 +813,60 @@
     const color = state.colors[state.round];
     if (!color) return;
 
-    el('pantoneCode').textContent = color.code;
-    el('colorName').textContent = isZh() ? color.zh : color.en;
-    el('colorLore').textContent = isZh() ? color.loreZh : color.loreEn;
-
     const targetPane = el('targetPane');
     const userPane = el('userPane');
+    const readyVeil = el('readyVeil');
     el('gameStage').dataset.phase = state.phase;
 
     el('panelMemorize').classList.toggle('hidden', state.phase !== 'memorize');
     el('panelMix').classList.toggle('hidden', state.phase !== 'mix');
     el('panelReveal').classList.toggle('hidden', state.phase !== 'reveal');
 
-    el('timerPill').classList.toggle('hidden', state.phase !== 'memorize');
-    el('countdownBarWrap').classList.toggle('hidden', state.phase !== 'memorize');
+    const activeMem = state.phase === 'memorize' && !state.awaitingStart;
+    el('timerPill').classList.toggle('hidden', !activeMem);
+    el('countdownBarWrap').classList.toggle('hidden', !activeMem);
+    readyVeil.classList.toggle('hidden', !(state.phase === 'memorize' && state.awaitingStart));
 
-    if (state.phase === 'memorize') {
+    if (state.phase === 'memorize' && state.awaitingStart) {
+      targetPane.classList.add('hidden-pane');
+      userPane.classList.add('hidden-pane');
+      el('readyVeilTag').textContent = state.mode === 'daily'
+        ? '#' + String(today.issueNum).padStart(3, '0')
+        : t.practiceTag;
+      el('pantoneCode').textContent = `0${state.round + 1} / 05`;
+      el('colorName').textContent = t.readyCardName;
+      el('colorLore').textContent = t.readyCardLore;
+      el('kickerMem').textContent = t.kickerReady;
+      el('titleMem').textContent = t.titleReady;
+      el('hintMem').textContent = t.hintReady;
+      el('btnSkipMem').textContent = t.startChallengeBtn;
+    } else if (state.phase === 'memorize') {
       targetPane.classList.remove('hidden-pane');
       userPane.classList.add('hidden-pane');
       targetPane.style.backgroundColor = color.hex;
       el('targetBadge').textContent = t.targetBadge;
       el('targetHex').classList.add('hidden');
+      el('pantoneCode').textContent = `0${state.round + 1} / 05`;
+      el('colorName').textContent = t.memCardName;
+      el('colorLore').textContent = t.memCardLore;
+      el('kickerMem').textContent = t.kickerMem;
+      el('titleMem').textContent = t.titleMem;
+      el('hintMem').textContent = t.hintMem;
+      el('btnSkipMem').textContent = t.skipMem;
     } else if (state.phase === 'mix') {
       targetPane.classList.add('hidden-pane');
       userPane.classList.remove('hidden-pane');
       el('userBadge').textContent = t.userBadge;
       el('userHex').classList.add('hidden');
+      el('pantoneCode').textContent = t.blindCode;
+      el('colorName').textContent = t.blindCardName;
+      el('colorLore').textContent = t.blindCardLore;
     } else if (state.phase === 'reveal') {
       const res = state.results[state.round];
+      el('pantoneCode').textContent = color.code;
+      el('colorName').textContent = isZh() ? color.zh : color.en;
+      el('colorLore').textContent = isZh() ? color.loreZh : color.loreEn;
+
       targetPane.classList.remove('hidden-pane');
       userPane.classList.remove('hidden-pane');
       targetPane.style.backgroundColor = res.target.hex;
@@ -749,7 +881,7 @@
       const rank = getRankForScore(res.score);
       el('revealScore').textContent = res.score.toFixed(1) + '%';
       el('revealDE').textContent = `ΔE ${res.deltaE.toFixed(1)}`;
-      el('verdictRank').textContent = `${rank.icon} ${rank.title}`;
+      el('verdictRank').textContent = rank.title;
       el('verdictComment').textContent = rank.comment;
       el('verdictBox').style.borderInlineStartColor =
         res.score >= 88 ? '#16A34A' : res.score >= 78 ? '#CA8A04' : res.score >= 62 ? '#EA580C' : '#DC2626';
@@ -772,15 +904,20 @@
     const dS = (uHsv.s - tHsv.s) * 100;
     const dV = (uHsv.v - tHsv.v) * 100;
 
+    const lowChroma = tHsv.s < 0.22 || tHsv.v < 0.2;
+    const hueTip = lowChroma
+      ? (Math.abs(dS) <= 10 ? t.tipChromaOk : (dS > 0 ? t.tipSatHigh : t.tipSatLow))
+      : (Math.abs(dH) <= 6 ? t.tipHueOk : t.tipHueShift(dH));
+
     const tips = [
-      Math.abs(dH) <= 6 ? t.tipHueOk : t.tipHueShift(dH),
+      hueTip,
       Math.abs(dS) <= 8 ? t.tipSatOk : (dS > 0 ? t.tipSatHigh : t.tipSatLow),
       Math.abs(dV) <= 8 ? t.tipLightOk : (dV > 0 ? t.tipLightHigh : t.tipLightLow)
     ];
 
     const wrap = el('deltaTips');
     wrap.textContent = '';
-    for (const txt of tips) {
+    for (const txt of new Set(tips)) {
       const chip = document.createElement('span');
       chip.className = 'delta-chip';
       chip.textContent = txt;
@@ -802,10 +939,6 @@
     el('hueThumb').style.left = ((h / 360) * 100) + '%';
     el('hueThumb').style.backgroundColor = `hsl(${h}, 100%, 50%)`;
     el('hueBar').setAttribute('aria-valuenow', String(Math.round(h)));
-
-    el('valH').textContent = Math.round(h) + '°';
-    el('valS').textContent = Math.round(s * 100) + '%';
-    el('valB').textContent = Math.round(v * 100) + '%';
     el('svPad').setAttribute('aria-valuetext', `S ${Math.round(s * 100)}%, B ${Math.round(v * 100)}%`);
   }
 
@@ -823,7 +956,7 @@
     el('sumKicker').textContent = state.mode === 'daily' ? t.sumKicker : t.sumKickerPractice;
     el('sumTitle').textContent = state.mode === 'daily' ? t.sumTitleDaily : t.sumTitlePractice;
     el('sumScore').textContent = avgScore.toFixed(1) + '%';
-    el('sumRankLine').textContent = `${overallRank.icon} ${overallRank.title} · ${t.avgDe(avgDe.toFixed(1))}`;
+    el('sumRankLine').textContent = `${overallRank.title} · ${t.avgDe(avgDe.toFixed(1))}`;
 
     const grid = el('galleryGrid');
     grid.textContent = '';
@@ -858,8 +991,6 @@
       card.append(split, info);
       grid.appendChild(card);
     }
-
-    el('wordlePreview').textContent = buildShareText();
   }
 
   function buildShareText() {
@@ -868,7 +999,7 @@
     const overallRank = getRankForScore(avgScore);
     const squares = state.results.map(r => getRankForScore(r.score).emoji).join('');
     const tag = state.mode === 'daily' ? `#${String(today.issueNum).padStart(3, '0')}` : 'Practice';
-    return `🎨 Chroma Daily ${tag} | ${avgScore.toFixed(1)}%\n${squares} (Avg ΔE ${avgDe.toFixed(1)})\n${overallRank.icon} ${overallRank.title}`;
+    return `Chroma Daily ${tag} | ${avgScore.toFixed(1)}%\n${squares} (Avg ΔE ${avgDe.toFixed(1)})\n${overallRank.title}\n${getCleanShareUrl()}`;
   }
 
   /* =========================================================
@@ -975,9 +1106,23 @@
       ? `chroma-daily-${today.dateKey}.png`
       : `chroma-daily-practice-${today.dateKey}.png`;
     if (typeof canvas.toBlob === 'function') {
-      canvas.toBlob((blob) => {
-        if (blob) saveBlob(blob, filename);
-        else {
+      canvas.toBlob(async (blob) => {
+        if (blob) {
+          const isTouch = matchMedia('(pointer: coarse)').matches;
+          if (isTouch && typeof navigator.share === 'function' && typeof File === 'function') {
+            try {
+              const file = new File([blob], filename, { type: 'image/png' });
+              if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+                await navigator.share({ files: [file], title: t.appTitle, text: buildShareText() });
+                showToast(t.posterSharedToast);
+                return;
+              }
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+          saveBlob(blob, filename);
+        } else {
           const link = document.createElement('a');
           link.setAttribute('download', filename);
           link.setAttribute('href', canvas.toDataURL('image/png'));
@@ -1068,6 +1213,14 @@
   /* =========================================================
      12. APPLY ALL LANGUAGE STRINGS & WIRE EVENTS
      ========================================================= */
+  function setBtnLabel(id, text) {
+    const btn = el(id);
+    if (!btn) return;
+    const lbl = btn.querySelector('.btn-label');
+    if (lbl) lbl.textContent = text;
+    else btn.textContent = text;
+  }
+
   function applyAllI18n() {
     applyChromeI18n();
     const t = gameText();
@@ -1075,20 +1228,15 @@
     el('appTitle').textContent = t.appTitle;
     el('btnDaily').textContent = t.daily;
     el('btnPractice').textContent = t.practice;
-    el('kickerMem').textContent = t.kickerMem;
-    el('titleMem').textContent = t.titleMem;
-    el('hintMem').textContent = t.hintMem;
-    el('btnSkipMem').textContent = t.skipMem;
     el('kickerMix').textContent = t.kickerMix;
     el('titleMix').textContent = t.titleMix;
     el('btnLock').textContent = t.lockBtn;
     el('kickerRev').textContent = t.kickerRev;
     el('titleRev').textContent = t.titleRev;
-    el('btnCopyShare').textContent = t.copyBtn;
-    el('btnDownloadPoster').textContent = t.downloadBtn;
-    el('btnShare').textContent = t.shareBtn;
-    el('btnPlayPractice').textContent = t.replayPractice;
-    el('btnReplayDaily').textContent = t.replayDaily;
+    setBtnLabel('btnCopyShare', t.copyBtn);
+    setBtnLabel('btnDownloadPoster', t.downloadBtn);
+    setBtnLabel('btnPlayPractice', t.replayPractice);
+    setBtnLabel('btnReplayDaily', state.pendingConfirm === 'replay-daily' ? t.confirmReplayDaily : t.replayDaily);
     el('svPad').setAttribute('aria-label', t.svAria);
     el('hueBar').setAttribute('aria-label', t.hueAria);
     updateSoundButton();
@@ -1101,9 +1249,17 @@
   function showToast(msg) {
     const node = el('toast');
     node.textContent = msg;
+    try {
+      if (typeof node.showPopover === 'function') node.showPopover();
+    } catch {}
     node.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => node.classList.remove('show'), 1800);
+    toastTimer = setTimeout(() => {
+      node.classList.remove('show');
+      try {
+        if (typeof node.hidePopover === 'function') node.hidePopover();
+      } catch {}
+    }, 1800);
   }
 
   function getCleanShareUrl() {
@@ -1128,8 +1284,9 @@
     const ct = messages[currentLang()] || messages.en;
     const gt = gameText();
     const url = getCleanShareUrl();
+    const fullText = includeResult ? buildShareText() : url;
     const payload = includeResult
-      ? { title: gt.appTitle, text: buildShareText(), url }
+      ? { title: gt.appTitle, text: fullText }
       : { title: gt.appTitle, url };
 
     if (typeof navigator.share === 'function') {
@@ -1140,7 +1297,29 @@
         if (err && err.name === 'AbortError') return;
       }
     }
-    copyPlainText(url, ct.shareCopied, ct.shareFailed);
+    copyPlainText(
+      fullText,
+      includeResult ? gt.copiedToast : ct.shareCopied,
+      includeResult ? gt.copyFailToast : ct.shareFailed
+    );
+  }
+
+  function openHelpDialog() {
+    pauseMemorizeCountdown();
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function requestModeSwitch(targetMode) {
+    const inProgress = state.phase !== 'summary' && state.results.length > 0;
+    if (inProgress) {
+      const key = 'switch-' + targetMode;
+      if (state.pendingConfirm !== key) {
+        armPendingConfirm(key, gameText().confirmSwitchToast);
+        return;
+      }
+    }
+    sfxClick();
+    startSession(targetMode, false, false);
   }
 
   language.onchange = () => {
@@ -1159,16 +1338,31 @@
     if (!choice) applyAllI18n();
   });
 
-  el('help').onclick = () => dialog.showModal();
+  dialog.addEventListener('close', resumeMemorizeCountdown);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') resumeMemorizeCountdown();
+    else pauseMemorizeCountdown();
+  });
+
+  el('help').onclick = openHelpDialog;
   el('shareApp').addEventListener('click', () => shareAction(false));
-  el('btnShare').addEventListener('click', () => shareAction(true));
-  el('btnSkipMem').addEventListener('click', enterMixPhase);
+  el('btnSkipMem').addEventListener('click', () => {
+    if (state.awaitingStart) beginMemorizeFromReady();
+    else enterMixPhase();
+  });
   el('btnLock').addEventListener('click', submitMix);
   el('btnNext').addEventListener('click', nextStep);
-  el('btnDaily').addEventListener('click', () => { sfxClick(); startSession('daily'); });
-  el('btnPractice').addEventListener('click', () => { sfxClick(); startSession('practice'); });
-  el('btnPlayPractice').addEventListener('click', () => { sfxClick(); startSession('practice'); });
-  el('btnReplayDaily').addEventListener('click', () => { sfxClick(); startSession('daily', true); });
+  el('btnDaily').addEventListener('click', () => requestModeSwitch('daily'));
+  el('btnPractice').addEventListener('click', () => requestModeSwitch('practice'));
+  el('btnPlayPractice').addEventListener('click', () => { sfxClick(); startSession('practice', false, false); });
+  el('btnReplayDaily').addEventListener('click', () => {
+    if (state.pendingConfirm !== 'replay-daily') {
+      armPendingConfirm('replay-daily', gameText().confirmReplayToast);
+      return;
+    }
+    sfxClick();
+    startSession('daily', true, false);
+  });
 
   el('btnSound').addEventListener('click', () => {
     soundEnabled = !soundEnabled;
@@ -1177,10 +1371,7 @@
     if (soundEnabled) sfxClick();
   });
 
-  el('btnCopyShare').addEventListener('click', () => {
-    const t = gameText();
-    copyPlainText(buildShareText(), t.copiedToast, t.copyFailToast);
-  });
+  el('btnCopyShare').addEventListener('click', () => shareAction(true));
 
   function fallbackCopy(text, okMsg, failMsg) {
     try {
@@ -1228,18 +1419,22 @@
     const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
     if (!dialog.open && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && e.key === '?') {
       e.preventDefault();
-      dialog.showModal();
+      openHelpDialog();
       return;
     }
     if (dialog.open || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'Space' || e.code === 'Enter') {
       if (tag === 'BUTTON' || tag === 'SELECT' || tag === 'A' || tag === 'INPUT' || tag === 'TEXTAREA') return;
-      if (state.phase === 'memorize') { e.preventDefault(); enterMixPhase(); }
+      if (state.phase === 'memorize') {
+        e.preventDefault();
+        if (state.awaitingStart) beginMemorizeFromReady();
+        else enterMixPhase();
+      }
       else if (state.phase === 'mix') { e.preventDefault(); submitMix(); }
       else if (state.phase === 'reveal') { e.preventDefault(); nextStep(); }
     }
   });
 
   applyAllI18n();
-  startSession('daily');
+  startSession('daily', false, true);
 })();
